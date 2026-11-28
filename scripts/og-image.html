@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hussam Tarteer — OG image</title>
+    <style>
+      /* JetBrains Mono is the mono font loaded by index.html (Google Fonts).
+         The local copy keeps the render deterministic and offline-safe. */
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('./og-fonts/jetbrains-mono-latin.woff2') format('woff2');
+        font-weight: 100 800;
+        font-style: normal;
+        font-display: block;
+      }
+
+      :root {
+        --navy-950: #07111f;
+        --navy-900: #0a1728;
+        --navy-850: #0d1d31;
+        --navy-800: #122742;
+        --navy-700: #1b3a6b;
+        --green: #00ff88;
+        --green-dim: #00cc6a;
+        --green-glow: rgba(0, 255, 136, 0.45);
+        --white: #f2f7f5;
+        --muted: #94a9c4;
+        --border: rgba(139, 163, 199, 0.18);
+        --border-green: rgba(0, 255, 136, 0.25);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 61px 60px;
+        background:
+          radial-gradient(1200px 600px at 70% -10%, rgba(27, 58, 107, 0.35), transparent 60%),
+          radial-gradient(900px 500px at 10% 110%, rgba(0, 255, 136, 0.06), transparent 60%),
+          var(--navy-950);
+        color: var(--white);
+        font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Subtle grid, faded towards the edges like the site's glow. */
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(139, 163, 199, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 163, 199, 0.07) 1px, transparent 1px);
+        background-size: 48px 48px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 20%, transparent 100%);
+        mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 20%, transparent 100%);
+      }
+
+      .glow {
+        position: absolute;
+        width: 640px;
+        height: 340px;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(0, 255, 136, 0.1), transparent);
+        filter: blur(10px);
+      }
+
+      .scanlines {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0 2px,
+          rgba(2, 8, 20, 0.07) 2px 4px
+        );
+      }
+
+      .term-window {
+        position: relative;
+        width: 1080px;
+        height: 508px;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, var(--navy-850), var(--navy-900));
+        border: 1px solid rgba(139, 163, 199, 0.24);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.4),
+          0 24px 70px rgba(0, 0, 0, 0.45),
+          0 0 90px rgba(0, 255, 136, 0.06);
+      }
+
+      .term-window::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+        pointer-events: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+
+      .term-bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 58px;
+        flex-shrink: 0;
+        padding: 0 22px;
+        background: rgba(0, 255, 136, 0.04);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dots {
+        display: inline-flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .dots i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .d-white {
+        background: rgba(232, 240, 245, 0.55);
+      }
+
+      .d-blue {
+        background: var(--muted);
+      }
+
+      .d-green {
+        background: var(--green);
+        box-shadow: 0 0 8px var(--green-glow);
+      }
+
+      .term-path {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 17px;
+        color: var(--muted);
+      }
+
+      .term-path b {
+        color: var(--white);
+        font-weight: 500;
+      }
+
+      .term-mode {
+        font-size: 14px;
+        color: rgba(148, 169, 196, 0.7);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .term-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 46px 56px 44px;
+      }
+
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .eyebrow {
+        color: var(--green);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow .prompt {
+        margin-right: 6px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 15px;
+        border: 1px solid var(--border-green);
+        border-radius: 999px;
+        background: rgba(0, 255, 136, 0.06);
+        color: var(--green);
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .badge .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green-glow);
+      }
+
+      h1 {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 108px;
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.055em;
+        color: var(--white);
+        text-shadow: 0 0 48px rgba(0, 255, 136, 0.12);
+        white-space: nowrap;
+      }
+
+      .role {
+        margin-top: 16px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: var(--green);
+      }
+
+      .tagline {
+        margin-top: 12px;
+        max-width: 860px;
+        color: var(--muted);
+        font-size: 19px;
+        line-height: 1.55;
+      }
+
+      .spacer {
+        flex: 1;
+      }
+
+      .cmd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 27px;
+        line-height: 1;
+        color: var(--white);
+      }
+
+      .cmd .arrow {
+        color: var(--green);
+        font-weight: 700;
+        text-shadow: 0 0 14px var(--green-glow);
+      }
+
+      .cmd .tilde {
+        color: var(--green-dim);
+        font-weight: 700;
+      }
+
+      .cmd .url {
+        letter-spacing: -0.01em;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 13px;
+        height: 27px;
+        margin-left: 6px;
+        background: var(--green);
+        box-shadow: 0 0 12px var(--green-glow);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="glow"></div>
+    <div class="scanlines"></div>
+
+    <section class="term-window">
+      <div class="term-bar">
+        <span class="dots" aria-hidden="true">
+          <i class="d-white"></i>
+          <i class="d-blue"></i>
+          <i class="d-green"></i>
+        </span>
+        <span class="term-path"><b>guest@hussam-tarteer</b>: ~ - zsh</span>
+        <span class="term-mode">zsh</span>
+      </div>
+
+      <div class="term-body">
+        <div class="topline">
+          <p class="eyebrow"><span class="prompt">$</span> whoami</p>
+          <span class="badge"><span class="dot"></span> open to work</span>
+        </div>
+
+        <h1>Hussam Tarteer</h1>
+        <p class="role">Software Engineer</p>
+        <p class="tagline">Full-stack developer building reliable Spring Boot systems and focused React experiences.</p>
+
+        <div class="spacer"></div>
+
+        <p class="cmd">
+          <span class="arrow">➜</span>
+          <span class="tilde">~</span>
+          <span class="url">hussamtarteer.me</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
